@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои финансы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <p class="eyebrow-less" id="periodLabel">Баланс за всё время</p>
+        <div class="balance" id="balance">0</div>
+      </div>
+      <div class="sums">
+        <div class="sum in"><span>Доходы</span><b id="sumIn">0</b></div>
+        <div class="sum out"><span>Расходы</span><b id="sumOut">0</b></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <form class="card form" id="form" autocomplete="off" novalidate>
+        <h2>Новая операция</h2>
+
+        <fieldset class="seg" aria-label="Тип операции">
+          <input type="radio" name="type" id="tOut" value="out" checked><label for="tOut">Расход</label>
+          <input type="radio" name="type" id="tIn" value="in"><label for="tIn">Доход</label>
+        </fieldset>
+
+        <label for="amount">Сумма</label>
+        <input id="amount" inputmode="decimal" placeholder="0" required>
+
+        <label for="category">Категория</label>
+        <select id="category"></select>
+
+        <label for="note">Комментарий <small>(необязательно)</small></label>
+        <input id="note" maxlength="60" placeholder="Например, обед с коллегами">
+
+        <label for="date">Дата</label>
+        <input id="date" type="date" required>
+
+        <p class="error" id="error" role="alert"></p>
+        <button type="submit" class="primary">Добавить</button>
+      </form>
+
+      <div class="right">
+        <section class="card">
+          <div class="head">
+            <h2>Операции</h2>
+            <select id="period" aria-label="Период"></select>
+          </div>
+          <div class="tabs" id="tabs">
+            <button type="button" data-f="all" class="on">Все</button>
+            <button type="button" data-f="in">Доходы</button>
+            <button type="button" data-f="out">Расходы</button>
+          </div>
+          <ul id="list" class="list"></ul>
+          <p id="empty" class="empty" hidden></p>
+          <button type="button" id="clearAll" class="link">Удалить все данные</button>
+        </section>
+
+        <section class="card" id="breakdownCard">
+          <h2>Расходы по категориям</h2>
+          <ul id="breakdown" class="breakdown"></ul>
+          <p id="bdEmpty" class="empty" hidden>Расходов за выбранный период нет.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
